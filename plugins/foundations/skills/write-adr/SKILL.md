@@ -1,14 +1,14 @@
 ---
 name: write-adr
-description: "Draft, review, or slim Architecture Decision Records (ADRs). Trigger on ADR, architecture decision, decision record, MADR, supersede an old decision, or phrases like write an ADR, record why we chose X, document the decision. When the user settles a hard-to-reverse choice between real alternatives (language, framework, database, auth, deployment target, module boundaries, cross-service contracts) even without naming ADR, offer to record a one-paragraph ADR. Not for design docs, migration plans, API specs, or READMEs."
+description: "Draft, review, or slim Architecture Decision Records (ADRs). Trigger on ADR, architecture decision, decision record, MADR, supersede an old decision, or phrases like write an ADR, record why we chose X, document the decision. When the user settles a hard-to-reverse choice between real alternatives (language, framework, database, auth, deployment target, module boundaries, cross-service contracts) even without naming ADR, offer once to record a one-paragraph ADR. Not for design docs, migration plans, API specs, or READMEs."
 license: MIT
 metadata:
-  version: "2026.11.06"
+  version: "2026.12.30"
 ---
 
 # Write ADR
 
-An ADR answers one question for a future reader: **why did we choose this?** It owns the trade-off; specs, design docs, and code own the how. Most ADRs are one paragraph, and none should exceed a page. A longer one is a design doc wearing the wrong name: split it and link.
+An ADR answers one question for a future reader: **why did we choose this?** It owns the trade-off; specs, design docs, and code own the how. Most ADRs are one paragraph (~200 words); none should exceed a page. A longer one is a design doc wearing the wrong name: split it and link.
 
 ## When to Write
 
@@ -31,6 +31,8 @@ Skip libraries swappable in hours, de facto standards with no real alternative, 
 
 ## Template
 
+Write in the repo's document language; adapt the labels.
+
 ```markdown
 # Short title of the decision
 
@@ -39,9 +41,12 @@ Skip libraries swappable in hours, de facto standards with no real alternative, 
 Rejected: {Option} — {reason}; {Option} — {reason}.
 ```
 
+Never invent forces, rejected options, or reasons. Use only what the conversation or repo evidences; if none is recorded, ask, or write `Rejected: not recorded` — a fabricated trade-off is worse than a missing one.
+
+No frontmatter means accepted, and only the user's settled decision earns that. An agent-proposed decision gets `status: proposed` frontmatter (`deprecated`, `superseded by ADR-NNNN` likewise).
+
 Add these only when they carry something non-obvious:
 
-- `status` frontmatter when not simply accepted: `proposed`, `deprecated`, `superseded by ADR-NNNN`
 - `Related:` links to specs, other ADRs, design docs
 - `## Consequences`: downstream costs and new constraints
 - `## Considered Options`: when a rejection needs more than one line
@@ -50,11 +55,13 @@ Add these only when they carry something non-obvious:
 
 ## Workflow
 
-1. **Qualify** against "When to Write".
-2. **Locate**: follow the project's existing ADR home and conventions (`docs/adr/`, `docs/decisions/`, document language). Otherwise use `docs/adr/NNNN-kebab-case-title.md`, creating the directory on first use. Take the next 4-digit number after the highest existing one; never reuse one.
-3. **Draft** with the template. If the user named no alternative, ask for one; without it the decision fails criterion 2.
-4. **Index**: add a line to the repo's ADR index if one exists. Do not commit unless asked.
+1. **Qualify** against "When to Write". Unprompted offers: at most once per work session, batching candidates; a declined offer is not repeated for the same decision.
+2. **Locate and check**: follow the project's existing ADR home and conventions (`docs/adr/`, `docs/decisions/`). Otherwise use `docs/adr/NNNN-kebab-case-title.md`, creating the directory on first use. Search existing ADRs first: a duplicate gets no new file; a conflict goes through supersede, never a silently contradicting ADR.
+3. **Draft** with the template. If the evidence names no alternative, ask for one; without it the decision fails criterion 2.
+4. **Index**: recheck the number immediately before writing (parallel agents collide), take the next 4-digit number after the highest existing one, never reuse one, and add a line to the repo's ADR index if one exists. Do not commit unless asked.
+
+Reviewing is read-only: report findings, change nothing. Slimming in place is for `proposed` ADRs only.
 
 ## Lifecycle
 
-Accepted ADRs are immutable. To change a decision, write a new ADR and change only the old one's status to `superseded by ADR-NNNN`, linking the new file. A bloated accepted ADR gets the same treatment: supersede it with a short one and move the detail into a spec.
+Accepted ADRs are immutable. To change a decision, write a new ADR linking the old one, change only the old one's status to `superseded by ADR-NNNN`, and update the index for both. A bloated accepted ADR gets the same treatment: supersede it with a short one and move the detail into a spec.
